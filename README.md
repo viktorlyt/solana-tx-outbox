@@ -63,7 +63,7 @@ Compose starts PostgreSQL 17 and the transfer demo. The demo expects a keypair a
 
 ## Live run
 
-See [docs/live-run.md](docs/live-run.md).
+See [docs/live-run.md](docs/live-run.md) for a devnet run with two confirmed transfers, recovery from a simulated crash, and a duplicate-free re-enqueue.
 
 ## Development
 
