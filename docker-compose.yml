@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: solana_tx_outbox
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d solana_tx_outbox"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  transfer-demo:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SOLANA_RPC_URL: ${SOLANA_RPC_URL:-https://api.devnet.solana.com}
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/solana_tx_outbox
+      KEYPAIR_PATH: /keys/devnet-keypair.json
+    volumes:
+      - ./.devnet-keypair.json:/keys/devnet-keypair.json:ro
